@@ -6,7 +6,7 @@ const {
   AlignmentType, BorderStyle, ShadingType, VerticalAlign, Footer, PageNumber, PageBreak,
 } = require("docx");
 
-const typo = (s) => s.replace(/([oOgG])'/g, "$1\u2018").replace(/'/g, "\u2019");
+const { typo } = require("./yangi_alifbo.js");
 const FONT = "Times New Roman";
 const W = 9354; // matn kengligi (A4, chap 1701, o'ng 851)
 const C = AlignmentType.CENTER, J = AlignmentType.JUSTIFIED, L = AlignmentType.LEFT;
