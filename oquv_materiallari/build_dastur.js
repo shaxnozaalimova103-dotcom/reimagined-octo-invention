@@ -289,15 +289,15 @@ const tasdiq = new Table({
     cell("", { w: 4677, brd: noBorders }),
     cell([
       p("\u201CTASDIQLAYMAN\u201D", { bold: true, align: C, after: 120 }),
-      p("Filologiya va san'at fakulteti dekani", { bold: true, align: C, after: 120 }),
-      p("_________________D.Q.G'ayipov", { align: C, after: 120 }),
-      p("2026-yil __-_________", { align: C }),
+      p("Filologiya fakulteti dekani", { bold: true, align: C, after: 120 }),
+      p("_________________D.A.Xajiyeva", { align: C, after: 120 }),
+      p("2027-yil __-_________", { align: C }),
     ], { w: 4677, brd: noBorders }),
   ])],
 });
 const titul = [
   p("O'ZBEKISTON RESPUBLIKASI", { bold: true, align: C }),
-  p("OLIY TA'LIM, FAN VA INNOVATSIYALAR VAZIRLIGI", { bold: true, align: C, after: 360 }),
+  p("TA'LIM VA ILM-FAN VAZIRLIGI", { bold: true, align: C, after: 360 }),
   p("ABU RAYHON BERUNIY NOMIDAGI", { bold: true, align: C, size: 24 }),
   p("URGANCH DAVLAT UNIVERSITETI", { bold: true, align: C, size: 24, after: 480 }),
   tasdiq,
@@ -307,20 +307,20 @@ const titul = [
   p("**Bilim sohasi:** 200 000 – San'at va gumanitar fanlar", { after: 160 }),
   p("**Ta'lim sohasi:** 230 000 – Tillar", { after: 160 }),
   p("**Magistratura mutaxassisligi:** 70230103 – Folklorshunoslik va dialektologiya"),
-  p("Urganch – 2026", { bold: true, align: C, before: 3000 }),
+  p("Urganch – 2027", { bold: true, align: C, before: 3000 }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
 // --- 2-sahifa ---
 const ind = { firstLine: 709 };
 const ikkinchi = [
-  p("Mazkur o'quv dastur Abu Rayhon Beruniy nomidagi Urganch davlat universiteti Kengashining 2026-yil ___-__________ dagi ____-sonli bayoni bilan ma'qullangan.", { align: J, indent: ind, after: 360 }),
-  p("Mazkur o'quv dastur Abu Rayhon Beruniy nomidagi Urganch davlat universitetining O'zbek tilshunosligi kafedrasi tomonidan taqdim etilgan (kafedraning 2026-yil ___-_______dagi ___-sonli yig'ilish bayoni).", { align: J, indent: ind, after: 720 }),
+  p("Mazkur o'quv dastur Abu Rayhon Beruniy nomidagi Urganch davlat universiteti Kengashining 2027-yil ___-__________ dagi ____-sonli bayoni bilan ma'qullangan.", { align: J, indent: ind, after: 360 }),
+  p("Mazkur o'quv dastur Abu Rayhon Beruniy nomidagi Urganch davlat universitetining O'zbek tilshunosligi kafedrasi tomonidan taqdim etilgan (kafedraning 2027-yil ___-_______dagi ___-sonli yig'ilish bayoni).", { align: J, indent: ind, after: 720 }),
   p("Tuzuvchi:", { bold: true, indent: ind, after: 240 }),
-  p("Sh.Alimova – f.f.f.d. (PhD), prof. v.b., Abu Rayhon Beruniy nomidagi Urganch davlat universitetining O'zbek tilshunosligi kafedrasi dotsenti", { align: J, indent: ind, after: 480, line: 360 }),
+  p("Sh.Alimova – f.f.f.d. (PhD), Abu Rayhon Beruniy nomidagi Urganch davlat universitetining O'zbek tilshunosligi kafedrasi dotsenti", { align: J, indent: ind, after: 480, line: 360 }),
   p("Taqrizchilar:", { bold: true, indent: ind, after: 240 }),
-  p("Z.Do'simov – UrDU \u201CO'zbek tilshunosligi\u201D kafedrasi professori, f.f.d.", { align: J, indent: ind, after: 120, line: 360 }),
-  p("R.Xudayberganov – Urganch innovatsion universiteti Jismoniy va yuridik shaxslarning murojaatlari, nazorat va monitoring bo'limi boshlig'i, filologiya fanlari nomzodi, dotsent.", { align: J, indent: ind, line: 360 }),
+  p("Sh.Norbayeva – UrDU \u201CO'zbek tilshunosligi\u201D kafedrasi professori, f.f.d.", { align: J, indent: ind, after: 120, line: 360 }),
+  p("Q.Olloyorov – Urganch RANCH texnologiya universiteti dotsenti, filologiya fanlari bo'yicha falsafa doktori, dotsent.", { align: J, indent: ind, line: 360 }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
