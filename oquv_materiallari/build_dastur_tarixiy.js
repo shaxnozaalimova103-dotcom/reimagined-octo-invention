@@ -343,21 +343,21 @@ const t7 = table(nw, [
 
 // --- 9 ---
 const t9 = table(nw, [
-  hdr("9.", "Talabalar bilimini baholash mezoni"),
+  row([cell("9.", { w: nw[0], bold: true, align: C }), cell("Talabalar bilimini baholash mezoni", { w: nw[1], bold: true })]),
   ...baholash.map(([title, items]) => row([cell([
-    p(title, { size: 22, bold: true, keepNext: true }),
+    p(title, { size: 22, bold: true }),
     ...items.map((t) => bullet(t, { sym: "\u27A2", size: 22, align: J })),
   ], { w: W, span: 2 })], { cantSplit: false })),
   row([cell([
-    p("Nazoratlarni amalga oshirish tartibi", { size: 22, bold: true, align: C, after: 60, keepNext: true }),
+    p("Nazoratlarni amalga oshirish tartibi", { size: 22, bold: true, align: C, after: 60 }),
     ...nazorat.map((t) => p(t, { size: 22, align: J, indent: { firstLine: 567 }, after: 40 })),
   ], { w: W, span: 2 })], { cantSplit: false }),
   ...namunalar.map(([title, vars]) => row([cell([
-    p(title, { size: 22, bold: true, align: C, after: 60, keepNext: true }),
+    p(title, { size: 22, bold: true, align: C, after: 60 }),
     ...vars.flatMap(([name, qs, lines, src]) => [
-      p(name, { size: 22, bold: true, align: C, before: 80, keepNext: true }),
-      ...qs.map((q, i) => p(`${i + 1}. ${q}`, { size: 22, align: J, indent: { firstLine: 567 }, keepNext: true })),
-      ...lines.map((l) => p(l, { size: 22, italics: true, indent: { left: 1134 }, keepNext: true })),
+      p(name, { size: 22, bold: true, align: C, before: 80 }),
+      ...qs.map((q, i) => p(`${i + 1}. ${q}`, { size: 22, align: J, indent: { firstLine: 567 } })),
+      ...lines.map((l) => p(l, { size: 22, italics: true, indent: { left: 1134 } })),
       ...(src ? [p(src, { size: 22, italics: true, align: AlignmentType.RIGHT })] : []),
     ]),
   ], { w: W, span: 2 })], { cantSplit: false })),

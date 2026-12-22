@@ -410,19 +410,19 @@ const t7 = table(nw, [
 
 // --- 9 ---
 const t9 = table(nw, [
-  hdr("9.", "Talabalar bilimini baholash mezoni"),
+  row([cell("9.", { w: nw[0], bold: true, align: C }), cell("Talabalar bilimini baholash mezoni", { w: nw[1], bold: true })]),
   ...baholash.map(([title, items]) => row([cell([
-    p(title, { size: 22, bold: true, keepNext: true }),
+    p(title, { size: 22, bold: true }),
     ...items.map((t) => bullet(t, { sym: "\u27A2", size: 22, align: J })),
   ], { w: W, span: 2 })], { cantSplit: false })),
   row([cell([
-    p("Nazoratlarni amalga oshirish tartibi", { size: 22, bold: true, align: C, after: 60, keepNext: true }),
+    p("Nazoratlarni amalga oshirish tartibi", { size: 22, bold: true, align: C, after: 60 }),
     ...nazorat.map((t) => p(t, { size: 22, align: J, indent: { firstLine: 567 }, after: 40 })),
   ], { w: W, span: 2 })], { cantSplit: false }),
   row([cell([
-    p("Yakuniy nazorat test topshiriqlaridan namuna", { size: 22, bold: true, align: C, after: 60, keepNext: true }),
+    p("Yakuniy nazorat test topshiriqlaridan namuna", { size: 22, bold: true, align: C, after: 60 }),
     ...testNamuna.flatMap(([q, opts]) => [
-      p(q, { size: 22, bold: true, indent: { firstLine: 567 }, keepNext: true }),
+      p(q, { size: 22, bold: true, indent: { firstLine: 567 } }),
       ...opts.map((o) => p(o, { size: 22, align: J, indent: { left: 567 } })),
     ]),
   ], { w: W, span: 2 })], { cantSplit: false }),
