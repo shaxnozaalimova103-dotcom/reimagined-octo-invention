@@ -34,11 +34,11 @@ def merge(ws, rng, v, **k):
 
 wb = Workbook()
 # ================= 1-varaq: O'quv jarayoni jadvali =================
-ws = wb.active; ws.title = Y("O'quv jarayoni jadvali")
+ws = wb.active; ws.title = Y("O'quv reja")
 NC = 1 + 52 + 9
 ws.column_dimensions["A"].width = 6
-for i in range(2, 54): ws.column_dimensions[L(i)].width = 3.6
-for i in range(54, NC + 1): ws.column_dimensions[L(i)].width = 6.5
+for i in range(2, 54): ws.column_dimensions[L(i)].width = 3.4
+for i in range(54, NC + 1): ws.column_dimensions[L(i)].width = 5.2
 def top(ws, last):
     merge(ws, f"A1:{last}1", "O'ZBEKISTON RESPUBLIKASI TA'LIM VA ILM-FAN VAZIRLIGI", size=12, bold=True, border=False)
     merge(ws, f"A2:{last}2", "ABU RAYHON BERUNIY NOMIDAGI URGANCH DAVLAT UNIVERSITETI", size=12, bold=True, border=False)
@@ -103,41 +103,45 @@ for i, (s, t) in enumerate(leg):
     rr = rl + 1 + i // 2; c0 = 2 + (i % 2) * 28
     put(ws, f"{L(c0)}{rr}", s, bold=True)
     merge(ws, f"{L(c0+1)}{rr}:{L(c0+24)}{rr}", t, size=10, h="left", border=False)
-ws.page_setup.orientation = "landscape"; ws.page_setup.paperSize = ws.PAPERSIZE_A4
-ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
-ws.print_options.horizontalCentered = True
 
-# ================= 2-varaq: O'quv reja =================
-ws = wb.create_sheet(Y("O'quv reja"))
-widths = [6, 13, 44, 8, 6, 7, 7, 7, 6, 7, 6, 8, 5, 5, 5, 5, 5, 5, 5, 5, 7]
-for i, w in enumerate(widths, 1): ws.column_dimensions[L(i)].width = w
-top(ws, "U")
-merge(ws, "A5:U5", "II. O'QUV REJA", size=12, bold=True, border=False)
-a, b, c, d, e = 6, 7, 8, 9, 10   # sarlavha qatorlari
-merge(ws, f"A{a}:A{e+1}", "T/r", bold=True)
-merge(ws, f"B{a}:B{e+1}", "Fanning malakaviy kodi", bold=True, size=9)
-merge(ws, f"C{a}:C{e+1}", "O'quv fanlari va ilmiy faoliyat turlarining nomlari", bold=True)
-merge(ws, f"D{a}:L{a}", "Talabaning o'quv yuklamasi, soatlarda", bold=True)
-merge(ws, f"D{b}:E{e}", "Umumiy yuklamaning hajmi", bold=True, size=9)
-put(ws, f"D{e+1}", "soat", bold=True, size=9); put(ws, f"E{e+1}", "%", bold=True, size=9)
-merge(ws, f"F{b}:K{b}", "Auditoriya mashg'ulotlari, soatlarda", bold=True, size=9)
-for col, t in zip("FGHIJK", ["Jami", "Ma'ruza", "Amaliy", "Laboratoriya", "Seminar", "Kurs ishi"]):
-    merge(ws, f"{col}{c}:{col}{e+1}", t, bold=True, size=9, rot=90)
-merge(ws, f"L{b}:L{e+1}", "Mustaqil ta'lim", bold=True, size=9, rot=90)
-for c0, title, sub in [(13, "Soatlarning kurs, semestr va haftalar bo'yicha taqsimoti", "Semestrdagi auditoriya mashg'ulotlari haftalarining soni"),
-                       (17, "Kreditlarning kurs, semestr va haftalar bo'yicha taqsimoti", "Kredit taqsimoti")]:
-    merge(ws, f"{L(c0)}{a}:{L(c0+3)}{a}", title, bold=True, size=8)
-    merge(ws, f"{L(c0)}{b}:{L(c0+1)}{b}", "1-kurs", bold=True, size=9); merge(ws, f"{L(c0+2)}{b}:{L(c0+3)}{b}", "2-kurs", bold=True, size=9)
-    merge(ws, f"{L(c0)}{c}:{L(c0+3)}{c}", "Semestrlar (kursda 41 haftadan)", bold=True, size=8)
-    for j in range(4): put(ws, f"{L(c0+j)}{d}", j + 1, bold=True, size=9)
-    merge(ws, f"{L(c0)}{e}:{L(c0+3)}{e}", sub, bold=True, size=7)
-    for j, v in enumerate([15, 15, 15, 16] if c0 == 13 else [30, 30, 30, 30]): put(ws, f"{L(c0+j)}{e+1}", v, size=9)
-merge(ws, f"U{a}:U{e+1}", "Jami kredit", bold=True, size=9, rot=90)
-for h_, ht in [(a, 28), (b, 28), (c, 22), (d, 16), (e, 30), (e + 1, 16)]: ws.row_dimensions[h_].height = ht
+# ================= II. O'QUV REJA (o'sha varaqda, PDFdagidek) =================
+SP = [3, 5, 16, 3, 2, 2, 2, 2, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2]   # 21 ustun -> 62 ingichka ustun
+assert sum(SP) == NC
+ST = [1]
+for x in SP[:-1]: ST.append(ST[-1] + x)
+def cols(c1, c2=None):
+    c2 = c1 if c2 is None else c2
+    return L(ST[c1 - 1]), L(ST[c2 - 1] + SP[c2 - 1] - 1)
+def pm(r1, c1, v, r2=None, c2=None, **k):
+    s_, _ = cols(c1, c2); _, e_ = cols(c1, c2)
+    rng = f"{s_}{r1}:{e_}{r2 or r1}"
+    if rng.split(":")[0] == rng.split(":")[1]: return put(ws, s_ + str(r1), v, **k)
+    return merge(ws, rng, v, **k)
+r = rl + 6
+merge(ws, f"A{r}:{L(NC)}{r}", "II. O'QUV REJA", size=12, bold=True, border=False)
+a, b, c, d, e = r + 1, r + 2, r + 3, r + 4, r + 5
+pm(a, 1, "T/r", e + 1, bold=True)
+pm(a, 2, "Fanning malakaviy kodi", e + 1, bold=True, size=9)
+pm(a, 3, "O'quv fanlari va ilmiy faoliyat turlarining nomlari", e + 1, bold=True)
+pm(a, 4, "Talabaning o'quv yuklamasi, soatlarda", c2=12, bold=True)
+pm(b, 4, "Umumiy yuklamaning hajmi", e, c2=5, bold=True, size=9)
+pm(e + 1, 4, "soat", bold=True, size=9); pm(e + 1, 5, "%", bold=True, size=9)
+pm(b, 6, "Auditoriya mashg'ulotlari, soatlarda", c2=11, bold=True, size=9)
+for ci, t in zip(range(6, 12), ["Jami", "Ma'ruza", "Amaliy", "Laboratoriya", "Seminar", "Kurs ishi"]):
+    pm(c, ci, t, e + 1, bold=True, size=9, rot=90)
+pm(b, 12, "Mustaqil ta'lim", e + 1, bold=True, size=9, rot=90)
+for c0, title, sub, vals in [(13, "Soatlarning kurs, semestr va haftalar bo'yicha taqsimoti", "Semestrdagi auditoriya mashg'ulotlari haftalarining soni", [15, 15, 15, 16]),
+                             (17, "Kreditlarning kurs, semestr va haftalar bo'yicha taqsimoti", "Kredit taqsimoti", [30, 30, 30, 30])]:
+    pm(a, c0, title, c2=c0 + 3, bold=True, size=8)
+    pm(b, c0, "1-kurs", c2=c0 + 1, bold=True, size=9); pm(b, c0 + 2, "2-kurs", c2=c0 + 3, bold=True, size=9)
+    pm(c, c0, "Semestrlar (kursda 41 haftadan)", c2=c0 + 3, bold=True, size=8)
+    for j in range(4): pm(d, c0 + j, j + 1, bold=True, size=9)
+    pm(e, c0, sub, c2=c0 + 3, bold=True, size=7)
+    for j, v in enumerate(vals): pm(e + 1, c0 + j, v, size=9)
+pm(a, 21, "Jami kredit", e + 1, bold=True, size=9, rot=90)
+for h_, ht in [(a, 30), (b, 28), (c, 22), (d, 16), (e, 32), (e + 1, 16)]: ws.row_dimensions[h_].height = ht
 rn = e + 2
-for i in range(21): put(ws, f"{L(i+1)}{rn}", i + 1, size=7, bold=True)
-
-# ma'lumotlar: (tr, kod, nom, soat, jami, maruza, amaliy, lab, seminar, kurs, mustaqil, [soat s1..s4], [kredit s1..s4])
+for i in range(21): pm(rn, i + 1, i + 1, size=7, bold=True)
 maj = [
     ("1.01", "ITM105", "Ilmiy-tadqiqot metodologiyasi", 150, 60, 30, 30, None, None, None, 90, [4, None, None, None], [5, None, None, None]),
     ("1.02", "XOIP105", "Xalq og'zaki ijodi poetikasi", 150, 60, 30, 30, None, None, None, 90, [4, None, None, None], [5, None, None, None]),
@@ -159,65 +163,67 @@ ilm = [
     ("3.02", "", "Ilmiy-pedagogik ish", 360, 150, None, None, None, None, None, 210, [4, 2, 4, None], [4, 2, 6, None]),
     ("3.03", "", "Ilmiy amaliyot (tajriba orttirish)", 240, 90, None, None, None, None, None, 150, [None, None, None, 6], [None, None, None, 8]),
 ]
-NUMC = ["D", "F", "G", "H", "I", "J", "K", "L"] + [L(i) for i in range(13, 21)]
+NUM = [4, 6, 7, 8, 9, 10, 11, 12] + list(range(13, 21))
+A_ = lambda ci: cols(ci)[0]   # formulalar uchun ustunning chap katagi
 def data_row(r, rec, italic=False):
     tr, kod, nom, soat, jami, mar, am, lab, sem, kurs, mus, hs, ks = rec
-    put(ws, f"A{r}", tr, size=9); put(ws, f"B{r}", kod, size=9); put(ws, f"C{r}", nom, size=10, h="left", italic=italic)
-    for col, v in zip(["D", "F", "G", "H", "I", "J", "K", "L"], [soat, jami, mar, am, lab, sem, kurs, mus]): put(ws, f"{col}{r}", v, size=10, italic=italic)
-    put(ws, f"E{r}", None)
+    pm(r, 1, tr, size=9); pm(r, 2, kod, size=9); pm(r, 3, nom, size=10, h="left", italic=italic)
+    for ci, v in zip([4, 6, 7, 8, 9, 10, 11, 12], [soat, jami, mar, am, lab, sem, kurs, mus]): pm(r, ci, v, size=10, italic=italic)
+    pm(r, 5, None)
     for j in range(4):
-        put(ws, f"{L(13+j)}{r}", hs[j], size=10, italic=italic); put(ws, f"{L(17+j)}{r}", ks[j], size=10, italic=italic)
-    put(ws, f"U{r}", f"=SUM(Q{r}:T{r})", size=10, bold=True)
+        pm(r, 13 + j, hs[j], size=10, italic=italic); pm(r, 17 + j, ks[j], size=10, italic=italic)
+    pm(r, 21, f"=SUM({A_(17)}{r}:{A_(20)}{r})", size=10, bold=True)
 def section(r, tr, title, recs, italic=False):
-    hr = r
-    put(ws, f"A{r}", tr, bold=True, fill=GRAY); put(ws, f"B{r}", "", fill=GRAY); put(ws, f"C{r}", title, bold=True, fill=GRAY)
+    pm(r, 1, tr, bold=True, fill=GRAY); pm(r, 2, "", fill=GRAY); pm(r, 3, title, bold=True, fill=GRAY)
     for i, rec in enumerate(recs): data_row(r + 1 + i, rec, italic)
     last = r + len(recs)
-    for col in NUMC + ["U"]: put(ws, f"{col}{hr}", f"=SUM({col}{hr+1}:{col}{last})", bold=True, fill=GRAY)
-    put(ws, f"E{hr}", None, bold=True, fill=GRAY)
-    return hr, last + 1
+    for ci in NUM + [21]: pm(r, ci, f"=SUM({A_(ci)}{r+1}:{A_(ci)}{last})", bold=True, fill=GRAY)
+    pm(r, 5, None, bold=True, fill=GRAY)
+    return r, last + 1
 r = rn + 1
 s1, r = section(r, "1.00", "Majburiy fanlar", maj)
-# tartib bo'yicha birlashtirish (I/II qismli fanlar)
-for top_r in [s1 + 3, s1 + 5, s1 + 8]:
-    ws.merge_cells(f"A{top_r}:A{top_r+1}"); ws.merge_cells(f"B{top_r}:B{top_r+1}")
+for t_ in [s1 + 3, s1 + 5, s1 + 8]:
+    for ci in (1, 2):
+        s_, e_ = cols(ci)
+        # qismli fanlar uchun T/r va kod kataklarini vertikal birlashtirish
+        for rr in (t_, t_ + 1):
+            if f"{s_}{rr}:{e_}{rr}" in [str(m) for m in ws.merged_cells.ranges]: ws.unmerge_cells(f"{s_}{rr}:{e_}{rr}")
+        v = ws[f"{s_}{t_}"].value
+        merge(ws, f"{s_}{t_}:{e_}{t_+1}", v, size=9)
 s2, r = section(r, "2.00", "Tanlov fanlari", tan, italic=True)
 rjami = r
-merge(ws, f"A{r}:C{r}", "Jami", bold=True, h="right")
-for col in NUMC + ["U"]: put(ws, f"{col}{r}", f"={col}{s1}+{col}{s2}", bold=True)
-put(ws, f"E{r}", 1, bold=True); ws[f"E{r}"].number_format = "0%"
-for s in (s1, s2): ws[f"E{s}"].value = f"=D{s}/D{rjami}"; ws[f"E{s}"].number_format = "0%"
+pm(r, 1, "Jami", c2=3, bold=True, h="right")
+for ci in NUM + [21]: pm(r, ci, f"={A_(ci)}{s1}+{A_(ci)}{s2}", bold=True)
+pm(r, 5, 1, bold=True); ws[f"{A_(5)}{r}"].number_format = "0%"
+for s_r in (s1, s2): ws[f"{A_(5)}{s_r}"].value = f"={A_(4)}{s_r}/{A_(4)}{rjami}"; ws[f"{A_(5)}{s_r}"].number_format = "0%"
 r += 1
 s3, r = section(r, "3.00", "Ilmiy faoliyat", ilm)
-merge(ws, f"A{r}:C{r}", "HAMMASI", bold=True)
-for col in ["D", "F", "L"] + [L(i) for i in range(13, 21)] + ["U"]: put(ws, f"{col}{r}", f"={col}{rjami}+{col}{s3}", bold=True)
-for col in "EGHIJK": put(ws, f"{col}{r}", None)
-for rr in range(rn + 1, r + 1):
-    ws.row_dimensions[rr].height = 30 if rr in (s3 + 1,) else 16
-rh = r
-# tanlov fanlar ro'yxati
+pm(r, 1, "HAMMASI", c2=3, bold=True)
+for ci in [4, 6, 12] + list(range(13, 21)) + [21]: pm(r, ci, f"={A_(ci)}{rjami}+{A_(ci)}{s3}", bold=True)
+for ci in [5, 7, 8, 9, 10, 11]: pm(r, ci, None)
+for rr in range(rn + 1, r + 1): ws.row_dimensions[rr].height = 30 if rr == s3 + 1 else 16
+# tanlov fanlar ro'yxati – PDFdagidek ikki jadval yonma-yon
 r += 2
-merge(ws, f"A{r}:U{r}", "Tanlov fanlar (modullar) ro'yxati", bold=True, size=11, border=False)
-r += 1
-for col, t in zip(["B", "C", "D", "F", "H"], ["Fanning malakaviy kodi", "Tanlov fanlar (modullar) nomi", "Tavsiya etilayotgan semestr", "Tavsiya etilayotgan kurs", "Kredit"]):
-    pass
-hdr = r
-put(ws, f"A{hdr}", "T/r", bold=True, size=9); put(ws, f"B{hdr}", "Fanning malakaviy kodi", bold=True, size=9)
-put(ws, f"C{hdr}", "Tanlov fanlar (modullar) nomi", bold=True, size=9)
-merge(ws, f"D{hdr}:E{hdr}", "Tavsiya etilayotgan semestr", bold=True, size=8); merge(ws, f"F{hdr}:G{hdr}", "Tavsiya etilayotgan kurs", bold=True, size=8)
-put(ws, f"H{hdr}", "Kredit", bold=True, size=9); ws.row_dimensions[hdr].height = 30
-lists = [("1-tanlov fan bo'yicha taklif etilayotgan fanlar ro'yxati", [("KDQ2105", "M.Koshg'ariyning dialektologik qarashlari"), ("TD2105", "Tarixiy dialektologiya"), ("", "")], "1-semestr"),
-         ("2-tanlov fan bo'yicha taklif etilayotgan fanlar ro'yxati", [("O'XL2205", "O'zbek xalq lirikasi"), ("O'XE2205", "O'zbek xalq ertakshunosligi"), ("", "")], "2-semestr")]
-r = hdr + 1
-for title, items, sem in lists:
-    merge(ws, f"A{r}:H{r}", title, bold=True, size=10, fill=GRAY); r += 1
-    for i, (kod, nom) in enumerate(items):
-        put(ws, f"A{r}", i + 1, size=9); put(ws, f"B{r}", kod, size=9); put(ws, f"C{r}", nom, size=10, h="left")
-        merge(ws, f"D{r}:E{r}", sem, size=9); merge(ws, f"F{r}:G{r}", "1-kurs", size=9); put(ws, f"H{r}", 5, size=9); r += 1
-r += 1
-merge(ws, f"A{r}:H{r}", "YAKUNIY DAVLAT ATTESTATSIYASI:", bold=True); r += 1
-merge(ws, f"A{r}:H{r}", "Magistrlik dissertatsiyasini himoya qilish"); r += 2
-merge(ws, f"A{r}:U{r}", "Izoh:", bold=True, h="left", border=False); r += 1
+def tanlov(c0, title, items, sem, r):
+    # c0 – ingichka ustun raqami; kenglik: kod 5, nom 14, semestr 4, kurs 4, kredit 3 = 30
+    w = [5, 14, 4, 4, 3]; st = [c0]
+    for x in w[:-1]: st.append(st[-1] + x)
+    rg = lambda i, rr: f"{L(st[i])}{rr}:{L(st[i]+w[i]-1)}{rr}"
+    for i, t in enumerate(["Fanning malakaviy kodi", "Tanlov fanlar (modullar) nomi", "Tavsiya etilayotgan semestr", "Tavsiya etilayotgan kurs", "Kredit"]):
+        merge(ws, rg(i, r), t, bold=True, size=8)
+    merge(ws, f"{L(c0)}{r+1}:{L(c0+29)}{r+1}", title, bold=True, size=9, fill=GRAY)
+    for k, (kod, nom) in enumerate(items):
+        rr = r + 2 + k
+        for i, v in enumerate([kod, nom, sem, "1-kurs", 5]): merge(ws, rg(i, rr), v, size=9)
+r_t = r
+tanlov(1, "1-tanlov fan bo'yicha taklif etilayotgan fanlar ro'yxati", [("KDQ2105", "M.Koshg'ariyning dialektologik qarashlari"), ("TD2105", "Tarixiy dialektologiya"), ("", "")], "1-semestr", r_t)
+tanlov(33, "2-tanlov fan bo'yicha taklif etilayotgan fanlar ro'yxati", [("O'XL2205", "O'zbek xalq lirikasi"), ("O'XE2205", "O'zbek xalq ertakshunosligi"), ("", "")], "2-semestr", r_t)
+ws.row_dimensions[r_t].height = 30
+r = r_t + 6
+r_yda = r
+merge(ws, f"H{r}:BD{r}", "YAKUNIY DAVLAT ATTESTATSIYASI:", bold=True); r += 1
+merge(ws, f"H{r}:BD{r}", "Magistrlik dissertatsiyasini himoya qilish"); r += 2
+merge(ws, f"A{r}:{L(NC)}{r}", "Izoh:", bold=True, h="left", border=False); r += 1
 izoh = [
     "1 kredit 30 akademik soatni tashkil qiladi.",
     "Ilmiy-tadqiqot ishi va magistrlik dissertatsiyasini tayyorlash hamda himoya qilish va Ilmiy-pedagogik ish faoliyat turlari 1–4-semestrlarda hamda Ilmiy amaliyot (stajirovka) faoliyat turi 3–4-semestrlarda o'quv rejada ko'rsatilgan soatlar hajmida olib boriladi.",
@@ -230,14 +236,17 @@ izoh = [
     "O'quv reja Abu Rayhon Beruniy nomidagi Urganch davlat universiteti Kengashining 2027-yil \u201C___\u201D ____________ dagi ___-sonli bayonnomasi bilan tasdiqlangan.",
 ]
 for i, t in enumerate(izoh):
-    merge(ws, f"A{r}:U{r}", f"{i+1}. {t}", size=10, h="left", border=False)
-    ws.row_dimensions[r].height = 28 if len(t) > 140 else 15; r += 1
+    merge(ws, f"A{r}:{L(NC)}{r}", f"{i+1}. {t}", size=10, h="left", border=False)
+    ws.row_dimensions[r].height = 15; r += 1
 r += 1
 for t in ["O'quv ishlari bo'yicha prorektor", "O'quv-uslubiy bo'lim boshlig'i", "O'zbek tilshunosligi kafedrasi mudiri"]:
-    merge(ws, f"A{r}:C{r}", t, size=10, h="left", border=False)
-    merge(ws, f"F{r}:L{r}", "_______________ ______________", size=10, border=False); r += 2
+    merge(ws, f"A{r}:V{r}", t, size=10, h="left", border=False)
+    merge(ws, f"Z{r}:AT{r}", "_______________ ______________", size=10, border=False); r += 2
 ws.page_setup.orientation = "landscape"; ws.page_setup.paperSize = ws.PAPERSIZE_A4
 ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0; ws.sheet_properties.pageSetUpPr.fitToPage = True
-ws.freeze_panes = f"D{rn+1}"
+ws.print_options.horizontalCentered = True
+brk = rl + 5
+from openpyxl.worksheet.pagebreak import Break
+ws.row_breaks.append(Break(id=s1 + 2)); ws.row_breaks.append(Break(id=r_yda - 1))
 out = sys.argv[1] if len(sys.argv) > 1 else "Oquv_reja_70230103_UrDU.xlsx"
 wb.save(out); print("OK", out)
